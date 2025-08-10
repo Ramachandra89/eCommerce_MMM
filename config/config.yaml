@@ -1,0 +1,247 @@
+project:
+  name: "Marketing Mix Model Analysis"
+  version: "1.0.0"
+  description: "eCommerce Marketing Attribution and Budget Optimization"
+  author: "Data Science Team"
+  
+data:
+  # Marketing channels to analyze
+  channels:
+    - google_ads
+    - meta_ads
+    - tiktok_ads
+    - email
+    - display
+  
+  # Date range for analysis
+  date_range:
+    start_date: "2022-01-01"
+    end_date: "2024-12-31"
+  
+  # Data column configurations
+  columns:
+    date: "date"
+    sales: "sales"
+    revenue: "revenue"
+    units: "units_sold"
+  
+  # Data validation rules
+  validation:
+    min_sales: 0
+    max_sales: 1000000
+    min_spend: 0
+    max_spend: 100000
+
+model:
+  # MMM model parameters
+  adstock:
+    max_lags: 12
+    default_retention_rates:
+      google_ads: 0.7
+      meta_ads: 0.5
+      tiktok_ads: 0.3
+      email: 0.8
+      display: 0.4
+  
+  saturation:
+    default_alpha: 0.5
+    default_gamma: 0.7
+    channel_specific:
+      google_ads:
+        alpha: 0.5
+        gamma: 0.8
+      meta_ads:
+        alpha: 0.3
+        gamma: 0.7
+      tiktok_ads:
+        alpha: 0.4
+        gamma: 0.6
+      email:
+        alpha: 0.6
+        gamma: 0.9
+      display:
+        alpha: 0.3
+        gamma: 0.5
+  
+  # Model training parameters
+  training:
+    train_split: 0.8
+    validation_split: 0.1
+    test_split: 0.1
+    random_state: 42
+    cross_validation_folds: 5
+  
+  # Hyperparameter ranges
+  hyperparameters:
+    ridge_alpha: [0.1, 1.0, 10.0, 100.0]
+    elasticnet_alpha: [0.1, 1.0, 10.0, 100.0]
+    elasticnet_l1_ratio: [0.1, 0.5, 0.7, 0.9]
+
+attribution:
+  # Attribution windows (in days)
+  windows: [1, 7, 30]
+  
+  # Attribution models to compare
+  models:
+    - first_touch
+    - last_touch
+    - linear
+    - time_decay
+    - position_based
+  
+  # Time decay parameters
+  time_decay:
+    half_life: 7  # days
+    
+  # Position-based attribution weights
+  position_based:
+    first_touch_weight: 0.4
+    last_touch_weight: 0.4
+    middle_weight: 0.2
+
+optimization:
+  # Budget optimization constraints
+  budget:
+    total_budget: 1000000  # Total monthly budget
+    
+    # Minimum spend constraints per channel
+    min_spend:
+      google_ads: 50000
+      meta_ads: 30000
+      tiktok_ads: 20000
+      email: 5000
+      display: 10000
+    
+    # Maximum spend constraints per channel
+    max_spend:
+      google_ads: 400000
+      meta_ads: 300000
+      tiktok_ads: 200000
+      email: 50000
+      display: 100000
+    
+    # Spend change constraints (max % change from current)
+    max_change_percent: 50
+  
+  # Optimization objective
+  objective: "maximize_sales"  # or "maximize_roi"
+  
+  # Optimization algorithm
+  algorithm: "scipy_optimize"  # or "genetic_algorithm"
+
+visualization:
+  # Color scheme for channels
+  colors:
+    google_ads: "#4285F4"      # Google Blue
+    meta_ads: "#1877F2"        # Facebook Blue
+    tiktok_ads: "#FF0050"      # TikTok Pink
+    email: "#34A853"           # Green
+    display: "#FF6D01"         # Orange
+  
+  # Plot settings
+  figure_size: [12, 8]
+  dpi: 300
+  style: "seaborn-v0_8"
+  
+  # Dashboard settings
+  dashboard:
+    auto_refresh: false
+    export_formats: ["png", "pdf", "svg"]
+
+reporting:
+  # Report generation settings
+  formats: ["html", "pdf", "markdown"]
+  
+  # Key metrics to include
+  key_metrics:
+    - total_sales
+    - total_marketing_spend
+    - overall_roas
+    - channel_contributions
+    - model_accuracy
+    - attribution_scores
+  
+  # Executive summary settings
+  executive_summary:
+    max_insights: 5
+    include_recommendations: true
+    include_charts: true
+  
+  # Detailed report settings
+  detailed_report:
+    include_methodology: true
+    include_code: false
+    include_raw_data: false
+
+# Logging configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  handlers:
+    - console
+    - file
+  
+  file_settings:
+    max_size_mb: 10
+    backup_count: 5
+
+# External data sources
+external_data:
+  weather:
+    enabled: true
+    api_key: "your_weather_api_key"
+    source: "openweathermap"
+  
+  economic:
+    enabled: true
+    indicators:
+      - gdp_growth
+      - unemployment_rate
+      - consumer_confidence
+  
+  competitor:
+    enabled: false
+    sources: []
+
+# Database connections (if needed)
+database:
+  type: "postgresql"  # postgresql, mysql, sqlite
+  host: "localhost"
+  port: 5432
+  database: "ecommerce_analytics"
+  schema: "marketing"
+  
+  # Connection settings
+  connection:
+    pool_size: 5
+    max_overflow: 10
+    echo: false
+
+# Advanced settings
+advanced:
+  # Parallel processing
+  parallel:
+    enabled: true
+    n_jobs: -1  # Use all available cores
+  
+  # Memory optimization
+  memory:
+    chunk_size: 10000
+    low_memory_mode: false
+  
+  # Model persistence
+  model_persistence:
+    save_models: true
+    model_format: "pickle"  # pickle, joblib
+    
+  # Feature engineering
+  feature_engineering:
+    auto_interactions: true
+    max_interactions: 10
+    polynomial_features: false
+    
+  # Validation
+  validation:
+    cross_validation: true
+    holdout_validation: true
+    bootstrap_samples: 1000
